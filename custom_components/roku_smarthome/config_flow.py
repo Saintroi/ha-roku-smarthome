@@ -18,6 +18,8 @@ from homeassistant.helpers.selector import (
 
 from .const import CONF_COOKIE, DOMAIN, cookie_file
 
+PLACEHOLDERS = {"url": "https://my.roku.com/smarthome"}
+
 STEP_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_COOKIE): TextSelector(
@@ -59,7 +61,10 @@ class RokuSmartHomeConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self.async_create_entry(title="Roku Smart Home", data={})
         return self.async_show_form(
-            step_id="user", data_schema=STEP_SCHEMA, errors=errors
+            step_id="user",
+            data_schema=STEP_SCHEMA,
+            errors=errors,
+            description_placeholders=PLACEHOLDERS,
         )
 
     async def async_step_reauth(
@@ -77,5 +82,8 @@ class RokuSmartHomeConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self.async_update_reload_and_abort(self._get_reauth_entry())
         return self.async_show_form(
-            step_id="reauth_confirm", data_schema=STEP_SCHEMA, errors=errors
+            step_id="reauth_confirm",
+            data_schema=STEP_SCHEMA,
+            errors=errors,
+            description_placeholders=PLACEHOLDERS,
         )

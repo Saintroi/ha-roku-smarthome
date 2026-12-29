@@ -3,12 +3,12 @@
     "step": {
       "user": {
         "title": "Roku Smart Home",
-        "description": "Sign in at https://my.roku.com/smarthome, open DevTools (F12) > Network, filter for `leaves`, reload, click the request and copy the full value of the `Cookie` request header.",
+        "description": "Sign in at {url}, open DevTools (F12) > Network, filter for `leaves`, reload, click the request and copy the full value of the `Cookie` request header.",
         "data": { "cookie": "Session cookie" }
       },
       "reauth_confirm": {
         "title": "Roku session expired",
-        "description": "Copy a fresh `Cookie` header from the `leaves` request on https://my.roku.com/smarthome.",
+        "description": "Copy a fresh `Cookie` header from the `leaves` request on {url}.",
         "data": { "cookie": "Session cookie" }
       }
     },
