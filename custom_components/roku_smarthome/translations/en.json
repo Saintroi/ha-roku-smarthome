@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Roku Smart Home",
+        "description": "Sign in at https://my.roku.com/smarthome, open DevTools (F12) > Network, filter for `leaves`, reload, click the request and copy the full value of the `Cookie` request header.",
+        "data": { "cookie": "Session cookie" }
+      },
+      "reauth_confirm": {
+        "title": "Roku session expired",
+        "description": "Copy a fresh `Cookie` header from the `leaves` request on https://my.roku.com/smarthome.",
+        "data": { "cookie": "Session cookie" }
+      }
+    },
+    "error": {
+      "invalid_cookie": "No `ks.session` cookie found. Copy the whole Cookie header.",
+      "invalid_auth": "Roku rejected that session. Sign in again and copy a fresh cookie.",
+      "cannot_connect": "Could not reach Roku. Try again later."
+    },
+    "abort": {
+      "single_instance_allowed": "Roku Smart Home is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  }
+}
