@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from functools import partial
+import inspect
 import logging
 
 from roku_smarthome import Device, RokuSmartHome, RokuUnavailable, SessionExpired
@@ -39,15 +39,23 @@ class RokuCoordinator(DataUpdateCoordinator[dict[str, Device]]):
 
     async def _async_update_data(self) -> dict[str, Device]:
         try:
-            devices = await self.hass.async_add_executor_job(
-                partial(self.client.devices, 0, include_members=True)
-            )
+            devices = await self.hass.async_add_executor_job(self._fetch_devices)
         except SessionExpired as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except RokuUnavailable as err:
             raise UpdateFailed(str(err)) from err
         # Rooms are Roku-side groups; their members are exposed individually.
-        return {d.id: d for d in devices if not d.is_group and d.type != "camera"}
+        return {
+            d.id: d
+            for d in devices
+            if not getattr(d, "is_group", False) and d.type != "camera"
+        }
+
+    def _fetch_devices(self) -> list[Device]:
+        # Library releases after 0.3.2 nest devices in room groups.
+        if "include_members" in inspect.signature(self.client.devices).parameters:
+            return self.client.devices(0, include_members=True)
+        return self.client.devices(0)
 
     async def async_start_live(self) -> None:
         """Subscribe to Roku's push updates; polling covers for a failure."""

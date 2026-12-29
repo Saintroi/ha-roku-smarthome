@@ -12,5 +12,5 @@
   "loggers": ["roku_smarthome"],
   "requirements": ["roku-smarthome==0.3.2"],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
