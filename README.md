@@ -10,6 +10,8 @@ Custom integration for Roku Smart Home plugs and bulbs, built on the unofficial
 
 ## Install
 <!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Saintroi&repository=ha-roku-smarthome&category=integration)
+
 Add this repository to the Home Assistant Marketplace (or HACS) as a custom repository, category **Integration**, and install **Roku Smart Home**.
 
 Manual install: copy `custom_components/roku_smarthome` into your `config/custom_components/` folder.
